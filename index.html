@@ -129,8 +129,17 @@
   </div>
 
   <script>
-    const BRIDGE = "http://127.0.0.1:8766";
-    let appConfig = { client_key: "", redirect_uri: "https://coanhheo.github.io/caigiday-web/" };
+    const qsInit = new URLSearchParams(window.location.search);
+    if (qsInit.get("bridge")) {
+      sessionStorage.setItem("cgd_bridge", qsInit.get("bridge"));
+      qsInit.delete("bridge");
+      const cleanUrl = window.location.pathname + (qsInit.toString() ? "?" + qsInit.toString() : "");
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+    const BRIDGE = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+      ? window.location.origin
+      : (sessionStorage.getItem("cgd_bridge") || "http://127.0.0.1:8766");
+    let appConfig = { client_key: "sbaw8lbc787btyq4hx", redirect_uri: "https://coanhheo.github.io/caigiday-web/" };
     let creatorInfo = null;
     let selectedFile = null;
     let selectedDuration = 0;
