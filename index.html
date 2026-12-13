@@ -231,7 +231,7 @@
         const r = await fetch(`${BRIDGE}/api/config`);
         appConfig = await r.json();
       } catch (e) {
-        $("creatorMeta").textContent = "Start local bridge: python3 scripts/tiktok_web_bridge.py";
+        $("creatorMeta").textContent = "Click \"Continue with TikTok\" to connect your creator account.";
         return;
       }
 
